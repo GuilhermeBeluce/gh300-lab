@@ -13,7 +13,5 @@ def buscar_usuario(nome):
     # Fechar a conexão com o banco de dados
     conn.close()
 
-    return usuario
-
-#teste para protecao de commit na main, pois habilitei o branch protection no repositório
-
+    return usuario 
+#commit de teste na develop para PR na main
