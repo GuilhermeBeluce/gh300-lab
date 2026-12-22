@@ -13,4 +13,4 @@ def buscar_usuario(nome):
     # Fechar a conexão com o banco de dados
     conn.close()
 
-    return usuario
+    return usuario 
