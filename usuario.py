@@ -7,7 +7,7 @@ def buscar_usuario(nome):
     cursor = conn.cursor()
 
     # Executar a consulta para buscar o usuário pelo nome
-    cursor.execute("SELECT * FROM usuarios WHERE nome = ?", (nome,))
+    cursor.execute("SELECT * FROM usuarios WHERE nome = " + nome)
     usuario = cursor.fetchone()
 
     # Fechar a conexão com o banco de dados
