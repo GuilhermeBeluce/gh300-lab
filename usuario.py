@@ -14,4 +14,4 @@ def buscar_usuario(nome):
     conn.close()
 
     return usuario 
-#commit de teste na develop para PR na main
+#commit de teste na develop para PR na main xxxxxxx
