@@ -16,3 +16,4 @@ def buscar_usuario(nome):
     return usuario
 
 #teste para protecao de commit na main, pois habilitei o branch protection no repositório
+
