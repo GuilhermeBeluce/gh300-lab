@@ -27,4 +27,4 @@ def buscar_usuario(nome):
 
     return usuario 
 
-#testar auto PR 
+#testar auto PR com as credenciais corretas e permissoes
