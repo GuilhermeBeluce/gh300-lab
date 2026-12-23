@@ -1,0 +1,46 @@
+name: Abrir PR da develop para main
+
+on:
+  push:
+    branches:
+      - develop
+
+permissions: {}
+
+concurrency:
+  group: auto-pr-develop-main
+  cancel-in-progress: false
+
+jobs:
+  criar-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Criar token do GitHub App
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.AUTO_PR_APP_CLIENT_ID }}
+          private-key: ${{ secrets.AUTO_PR_APP_PRIVATE_KEY }}
+          permission-contents: read
+          permission-pull-requests: write
+
+      - name: Criar PR se necessário
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          pr=$(gh pr list --base main --head develop --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            echo "O PR #$pr já está aberto."
+            exit 0
+          fi
+
+          ahead=$(gh api "repos/$GH_REPO/compare/main...develop" --jq '.ahead_by')
+          if [ "$ahead" -eq 0 ]; then
+            echo "Não há commits novos da develop para a main."
+            exit 0
+          fi
+
+          gh pr create --base main --head develop \
+            --title "Atualizar main com develop" \
+            --body "PR criado automaticamente após um push na develop."
