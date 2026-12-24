@@ -60,10 +60,6 @@ def test_buscar_usuario_fecha_conexao_quando_consulta_termina(banco) -> None:
     banco.connection.close.assert_called_once_with()
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="buscar_usuario não usa try/finally e vaza a conexão em caso de erro",
-)
 def test_buscar_usuario_fecha_conexao_quando_consulta_falha(banco) -> None:
     """Fecha a conexão mesmo quando `execute` lança exceção."""
     banco.cursor.execute.side_effect = sqlite3.OperationalError("falha")

@@ -16,15 +16,16 @@ def buscar_usuario(nome):
 
     # Conectar ao banco de dados SQLite
     conn = sqlite3.connect('usuarios.db')
-    cursor = conn.cursor()
+    try:
+        cursor = conn.cursor()
 
-    # Executar a consulta para buscar o usuário pelo nome
-    cursor.execute("SELECT * FROM usuarios WHERE nome = ?" , (nome,)) 
-    usuario = cursor.fetchone()
+        # Executar a consulta para buscar o usuário pelo nome
+        cursor.execute("SELECT * FROM usuarios WHERE nome = ?" , (nome,)) 
+        usuario = cursor.fetchone()
 
-    # Fechar a conexão com o banco de dados
-    conn.close()
-
-    return usuario 
+        return usuario
+    finally:
+        # Fechar a conexão com o banco de dados
+        conn.close()
 
 #testar auto PR com as credenciais corretas e permissoes
